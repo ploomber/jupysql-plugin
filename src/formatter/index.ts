@@ -42,6 +42,11 @@ export class FormattingExtension
 
     private _onSettingsChanged = (sender: any, settings: JupySQLSettings) => {
         this.extensionSettings = settings.showFormatSQL;
+        // The settings load before any notebook is open, and createNew reads
+        // extensionSettings when one is.
+        if (!this.panel || this.panel.isDisposed) {
+            return;
+        }
         if (!settings.showFormatSQL) {
             this.formatSQLButton.parent = null;
         } else {
