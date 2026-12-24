@@ -19,6 +19,19 @@ const emit = (showFormatSQL: boolean) =>
   settingsChanged.emit({ showDeployNotebook: false, showFormatSQL });
 
 describe('the Format SQL button', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it('is shown when it was turned on before a notebook is open', () => {
+    const extension = new FormattingExtension({} as any);
+    emit(true);
+
+    const panel = { isDisposed: false, toolbar: { insertItem: jest.fn() } };
+    extension.createNew(panel as unknown as NotebookPanel, {} as any);
+    expect((extension as any).formatSQLButton.parent).toBeUndefined();
+  });
+
   it('follows settings that load before a notebook is open', () => {
     // A signal logs what its listeners throw
     const error = jest.spyOn(console, 'error').mockImplementation(() => {});
