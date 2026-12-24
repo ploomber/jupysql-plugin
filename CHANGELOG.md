@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 0.4.6dev
+
+* Fixes `Cannot read properties of undefined (reading 'toolbar')` when JupyterLab loads with no notebook open
+
 ## 0.4.5
 
 * Removes bootstrap since it was breaking JupyterLab UI
